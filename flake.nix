@@ -45,8 +45,8 @@
           cargoToml = builtins.fromTOML (builtins.readFile ./Cargo.toml);
         in
         (inputs.naersk.lib.${system}.override {
-          cargo = rust-toolchain;
-          rustc = rust-toolchain;
+          cargo = fpkgs.stable.minimalToolchain;
+          rustc = fpkgs.stable.minimalToolchain;
         }).buildPackage {
           src = ./.;
           # set mainProgram variable for lib.getExe to work
